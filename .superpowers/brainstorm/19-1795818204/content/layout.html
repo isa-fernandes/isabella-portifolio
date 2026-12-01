@@ -1,0 +1,193 @@
+<style>
+  .portfolio-preview {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 22px;
+    border: 1px solid #dbc3bd;
+    border-radius: 12px;
+    background: #fff8f4;
+    color: #482b35;
+    font-family: Georgia, serif;
+  }
+  .preview-nav, .preview-brand, .preview-links, .preview-languages,
+  .preview-meta, .preview-section-heading, .preview-card-links,
+  .preview-footer {
+    display: flex;
+    align-items: center;
+  }
+  .preview-nav {
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #c9aaa6;
+    font-size: 13px;
+  }
+  .preview-brand { gap: 12px; }
+  .preview-mark { color: #8d3150; font-size: 21px; font-weight: bold; }
+  .preview-divider { height: 22px; border-left: 1px solid #c9aaa6; }
+  .preview-links { gap: 18px; }
+  .preview-active { color: #8d3150; text-decoration: underline; text-underline-offset: 5px; }
+  .preview-languages { gap: 7px; color: #8d3150; font: 12px Arial, sans-serif; }
+  .preview-hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 6px 26px;
+  }
+  .preview-eyebrow { color: #9c4864; font: bold 10px Arial, sans-serif; letter-spacing: 2px; }
+  .preview-hero h2 { margin: 7px 0 9px; font-size: clamp(24px, 4vw, 36px); line-height: 1.05; }
+  .preview-hero p { margin: 0; color: #70565e; font: 13px/1.5 Arial, sans-serif; }
+  .preview-actions { display: flex; gap: 9px; margin-top: 13px; }
+  .preview-button {
+    border: 1px solid #8d3150;
+    border-radius: 7px;
+    padding: 7px 12px;
+    color: #8d3150;
+    font: 11px Arial, sans-serif;
+  }
+  .preview-button--filled { background: #8d3150; color: #fff8f4; }
+  .preview-image {
+    display: grid;
+    min-height: 190px;
+    place-items: center;
+    border-radius: 9px;
+    background:
+      linear-gradient(145deg, rgba(141,49,80,.11), rgba(212,156,139,.28)),
+      repeating-linear-gradient(45deg, transparent 0 17px, rgba(106,73,71,.12) 18px 19px);
+    color: #6d4d52;
+    font: 12px Arial, sans-serif;
+    text-align: center;
+  }
+  .preview-meta {
+    justify-content: space-around;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid #c9aaa6;
+    border-bottom: 1px solid #c9aaa6;
+    color: #70565e;
+    font: 11px Arial, sans-serif;
+  }
+  .preview-work { padding: 21px 0 24px; }
+  .preview-section-heading { justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .preview-section-heading h3, .preview-about h3 { margin: 0; color: #8d3150; font-size: 24px; }
+  .preview-rule { flex: 1; border-top: 1px solid #c9aaa6; }
+  .preview-view-all { color: #8d3150; font: 11px Arial, sans-serif; white-space: nowrap; }
+  .preview-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .preview-card { overflow: hidden; border: 1px solid #e3cfc8; border-radius: 8px; background: #fffaf7; }
+  .preview-card-image {
+    display: grid;
+    min-height: 82px;
+    place-items: center;
+    background: linear-gradient(135deg, #c99d91, #edc7b2);
+    color: #fffdfb;
+    font: 11px Arial, sans-serif;
+    text-align: center;
+  }
+  .preview-card-body { padding: 9px; }
+  .preview-tag { color: #9c4864; font: bold 9px Arial, sans-serif; }
+  .preview-card h4 { margin: 4px 0; font-size: 15px; }
+  .preview-card p { margin: 0; color: #70565e; font: 10px/1.4 Arial, sans-serif; }
+  .preview-tech { margin-top: 8px; color: #765d62; font: 9px Arial, sans-serif; }
+  .preview-card-links { gap: 12px; margin-top: 9px; padding-top: 7px; border-top: 1px solid #eadbd5; color: #8d3150; font: 10px Arial, sans-serif; }
+  .preview-about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    padding: 24px 8px;
+    border-top: 1px solid #c9aaa6;
+  }
+  .preview-about p { color: #70565e; font: 11px/1.55 Arial, sans-serif; }
+  .preview-interests { padding-left: 24px; border-left: 1px solid #c9aaa6; }
+  .preview-interest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 12px; }
+  .preview-interest { color: #765d62; font: 10px Arial, sans-serif; text-align: center; }
+  .preview-interest b { display: block; margin-bottom: 4px; color: #9c4864; font-size: 18px; }
+  .preview-footer { justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid #c9aaa6; color: #70565e; font: 10px Arial, sans-serif; }
+  @media (max-width: 620px) {
+    .portfolio-preview { padding: 14px; }
+    .preview-links { display: none; }
+    .preview-hero { grid-template-columns: 1fr; padding: 23px 4px; }
+    .preview-image { min-height: 145px; }
+    .preview-meta { flex-wrap: wrap; justify-content: flex-start; }
+    .preview-cards { grid-template-columns: 1fr; }
+    .preview-card-image { min-height: 120px; }
+    .preview-about { grid-template-columns: 1fr; }
+    .preview-interests { padding: 18px 0 0; border-top: 1px solid #c9aaa6; border-left: 0; }
+    .preview-footer { flex-wrap: wrap; }
+  }
+</style>
+
+<h2>Estrutura proposta para a página inicial</h2>
+<p class="subtitle">Um wireframe baseado na referência, usando os projetos e o conteúdo existentes no portfólio.</p>
+
+<div class="portfolio-preview">
+  <header class="preview-nav">
+    <div class="preview-brand">
+      <span class="preview-mark">IF</span><span class="preview-divider"></span>
+      <strong>Isabella Fernandes</strong>
+    </div>
+    <nav class="preview-links">
+      <span class="preview-active">Projetos</span><span>Pesquisa</span><span>Sobre</span><span>Contato</span>
+    </nav>
+    <div class="preview-languages"><span>PT</span><span>·</span><span>EN</span><span>·</span><span>KR</span></div>
+  </header>
+
+  <section class="preview-hero">
+    <div>
+      <div class="preview-eyebrow">CIÊNCIA DE DADOS & PESQUISA</div>
+      <h2>Pesquisa aplicada a soluções inteligentes para o mundo real.</h2>
+      <p>Resumo profissional curto, com foco em ciência de dados, aprendizado de máquina e visão computacional.</p>
+      <div class="preview-actions"><span class="preview-button preview-button--filled">Ver projetos →</span><span class="preview-button">Sobre mim</span></div>
+    </div>
+    <div class="preview-image">Imagem principal representativa<br>da pesquisa ou de um projeto real</div>
+  </section>
+
+  <div class="preview-meta">
+    <span>✧ Mestrado em Ciência da Computação · UFPE</span>
+    <span>⌕ Interesses: ML, Visão Computacional</span>
+    <span>⌖ Recife, Brasil</span>
+  </div>
+
+  <section class="preview-work">
+    <div class="preview-section-heading"><h3>Projetos em destaque</h3><span class="preview-rule"></span><span class="preview-view-all">Ver todos →</span></div>
+    <div class="preview-cards">
+      <article class="preview-card">
+        <div class="preview-card-image">Imagem do pipeline<br>TOPIK + IA</div>
+        <div class="preview-card-body"><span class="preview-tag">ENGENHARIA DE DADOS · IA</span><h4>Estudo de coreano com IA</h4><p>Pipeline para estruturar provas TOPIK e gerar material de estudo.</p><div class="preview-tech">PySpark · OCR · LLM</div><div class="preview-card-links">GitHub　│　Detalhes　→</div></div>
+      </article>
+      <article class="preview-card">
+        <div class="preview-card-image">Imagem ou visualização<br>Fogo Cruzado</div>
+        <div class="preview-card-body"><span class="preview-tag">ANÁLISE · DADOS GEOESPACIAIS</span><h4>Ocorrências em Recife</h4><p>Análise de padrões em dados públicos do Fogo Cruzado.</p><div class="preview-tech">Pandas · APIs · Mapas</div><div class="preview-card-links">Análise　│　Detalhes　→</div></div>
+      </article>
+      <article class="preview-card">
+        <div class="preview-card-image">Imagem conceitual<br>Skincare + NLP</div>
+        <div class="preview-card-body"><span class="preview-tag">NLP · APRENDIZADO DE MÁQUINA</span><h4>Reviews de skincare coreano</h4><p>Classificação de sentimento para avaliações de produtos.</p><div class="preview-tech">NLP · MLflow · Python</div><div class="preview-card-links">GitHub　│　Detalhes　→</div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="preview-about">
+    <div>
+      <h3>Sobre mim</h3>
+      <p>Biografia concisa e link para a trajetória completa, preservando a rota de experiência que já existe.</p>
+      <span class="preview-button">Conheça minha trajetória →</span>
+    </div>
+    <div class="preview-interests">
+      <h3 style="font-size:18px">Interesses de pesquisa</h3>
+      <div class="preview-interest-grid">
+        <span class="preview-interest"><b>◎</b>Visão<br>Computacional</span>
+        <span class="preview-interest"><b>◉</b>Machine<br>Learning</span>
+        <span class="preview-interest"><b>▦</b>Edge AI</span>
+        <span class="preview-interest"><b>▥</b>Ciência<br>de Dados</span>
+        <span class="preview-interest"><b>⌘</b>Deep<br>Learning</span>
+        <span class="preview-interest"><b>◎</b>Aplicações<br>reais</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="preview-footer">
+    <span class="preview-brand"><span class="preview-mark">IF</span><span>Isabella Fernandes</span></span>
+    <span>GitHub　 LinkedIn</span>
+    <span>✉　Email de contato</span>
+  </footer>
+</div>

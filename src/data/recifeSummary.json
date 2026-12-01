@@ -1,0 +1,34 @@
+{
+  "fonte": "Fogo Cruzado (dados públicos), ocorrências com registro em Recife",
+  "total_ocorrencias": 4163,
+  "periodo": { "inicio": "2019-12-31", "fim": "2026-09-04" },
+  "por_dia_semana": [
+    { "categoria": "Seg", "ocorrencias": 554 },
+    { "categoria": "Ter", "ocorrencias": 625 },
+    { "categoria": "Qua", "ocorrencias": 580 },
+    { "categoria": "Qui", "ocorrencias": 596 },
+    { "categoria": "Sex", "ocorrencias": 285 },
+    { "categoria": "Sáb", "ocorrencias": 885 },
+    { "categoria": "Dom", "ocorrencias": 638 }
+  ],
+  "top_bairros": [
+    { "categoria": "Iputinga", "ocorrencias": 161 },
+    { "categoria": "Várzea", "ocorrencias": 156 },
+    { "categoria": "Nova Descoberta", "ocorrencias": 156 },
+    { "categoria": "Ibura", "ocorrencias": 150 },
+    { "categoria": "Dois Unidos", "ocorrencias": 145 },
+    { "categoria": "Pina", "ocorrencias": 130 },
+    { "categoria": "Cohab", "ocorrencias": 128 },
+    { "categoria": "Afogados", "ocorrencias": 122 },
+    { "categoria": "Boa Viagem", "ocorrencias": 114 },
+    { "categoria": "Água Fria", "ocorrencias": 111 }
+  ],
+  "principais_motivos": [
+    { "categoria": "Homicídio/Tentativa", "ocorrencias": 3476 },
+    { "categoria": "Tentativa/Roubo", "ocorrencias": 248 },
+    { "categoria": "Ação policial", "ocorrencias": 160 },
+    { "categoria": "Não identificado", "ocorrencias": 116 },
+    { "categoria": "Briga", "ocorrencias": 78 },
+    { "categoria": "Operação policial", "ocorrencias": 20 }
+  ]
+}

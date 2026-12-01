@@ -1,0 +1,105 @@
+:root,
+:root[data-theme="light"] {
+  --palette-rose: #a67b7e;
+  --palette-wine: #73344b;
+  --palette-peach: #d9aa8f;
+  --palette-peach-light: #f2c6ac;
+  --palette-blush: #bf9288;
+  --color-bg: #fffaf7;
+  --color-bg-alt: #f8ece6;
+  --color-surface: #fffdfb;
+  --color-border: rgba(115, 52, 75, 0.22);
+  --color-border-strong: var(--palette-peach);
+  --color-text: #38232c;
+  --color-text-muted: #765d62;
+  --color-accent: var(--palette-wine);
+  --color-accent-contrast: #fffaf7;
+  --color-button-hover-bg: var(--palette-peach-light);
+  --color-button-hover-text: var(--palette-wine);
+  --color-focus: var(--palette-wine);
+  --color-accent-soft: rgba(166, 123, 126, 0.14);
+  --color-nav-bg: rgba(255, 250, 247, 0.92);
+  --color-rule: rgba(166, 123, 126, 0.12);
+  --max-width: 1160px;
+  --radius: 4px;
+  --font-body: "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  font-family: var(--font-body);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #281820;
+  --color-bg-alt: #35212a;
+  --color-surface: #3b2831;
+  --color-border: rgba(242, 198, 172, 0.22);
+  --color-border-strong: var(--palette-rose);
+  --color-text: #f8ede7;
+  --color-text-muted: #d9aa8f;
+  --color-accent: var(--palette-peach-light);
+  --color-accent-contrast: #281820;
+  --color-button-hover-bg: var(--palette-peach);
+  --color-button-hover-text: var(--color-bg);
+  --color-focus: var(--palette-peach-light);
+  --color-accent-soft: rgba(242, 198, 172, 0.12);
+  --color-nav-bg: rgba(40, 24, 32, 0.92);
+  --color-rule: rgba(217, 170, 143, 0.09);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
